@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items/{{listingId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Item retrieval succeeds', () => pm.response.to.have.status(200));
+      pm.test('Item has title', () => pm.expect(pm.response.json().item.title).to.be.a('string'));
+    language: text/javascript
+order: 7000

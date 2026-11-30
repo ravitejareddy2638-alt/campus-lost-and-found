@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items?sort=newest"
+method: GET
+queryParams:
+  sort: newest
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Items returned', () => pm.response.to.have.status(200));
+      pm.test('Seed data available', () => pm.expect(pm.response.json().items.length).to.be.at.least(10));
+      if (pm.response.json().items.length) pm.collectionVariables.set('itemId', pm.response.json().items[0]._id);
+    language: text/javascript
+order: 2000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/health"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('API responds', () => pm.response.to.have.status(200));
+      pm.test('Database is connected', () => pm.expect(pm.response.json().database).to.eql('connected'));
+    language: text/javascript
+order: 1000

@@ -1,0 +1,17 @@
+# Use this workspace to collaborate
+workspace:
+  id: ed260e81-7a07-421b-8f4c-7d650dae8e7d
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Campus Lost and Found Portal API Copy: c8d812d7-733b-4a4c-baf6-9ef8775971da
+    ../postman/collections/Campus Lost and Found Portal API: b3b51b9c-499e-4be2-83c6-4894f9d88557
+    ../postman/collections/Campus Lost and Found Portal API Copy 2: 40c9c792-3f99-491e-9826-d6694cd709d5
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

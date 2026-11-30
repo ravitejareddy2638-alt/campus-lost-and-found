@@ -1,0 +1,592 @@
+{
+  "info": {
+    "_postman_id": "95cda93f-709e-4d15-9c38-6d66e1933ee9",
+    "name": "Campus Lost and Found Portal API Copy",
+    "description": "API checks for the individual project. Set baseUrl (default http://localhost:3000). Requests use a cookie jar for session authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60654764",
+    "_collection_link": "https://go.postman.co/collection/60654764-95cda93f-709e-4d15-9c38-6d66e1933ee9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 Health check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API responds', () => pm.response.to.have.status(200));",
+              "pm.test('Database is connected', () => pm.expect(pm.response.json().database).to.eql('connected'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        },
+        "description": "GET {{baseUrl}}/api/health. Checks that the API responds and the database is connected."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\"ok\":true,\"database\":\"connected\"}"
+        }
+      ]
+    },
+    {
+      "name": "02 List items (at least 10 seeded)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Items returned', () => pm.response.to.have.status(200));",
+              "pm.test('Seed data available', () => pm.expect(pm.response.json().items.length).to.be.at.least(10));",
+              "if (pm.response.json().items.length) pm.collectionVariables.set('itemId', pm.response.json().items[0]._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items?sort=newest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "newest"
+            }
+          ]
+        },
+        "description": "GET {{baseUrl}}/api/items?sort=newest. Lists items, newest first. Checks that at least 10 are returned and stores the first item ID as itemId."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items?sort=newest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "newest"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\"items\":[{\"_id\":\"6b0d34ea1ef3e70cbba80f8e\",\"title\":\"Blue Hydro Flask\",\"type\":\"Found\",\"category\":\"Other\",\"description\":\"A 750ml blue insulated bottle with a small mountain sticker.\",\"location\":\"Library, ground floor\",\"date\":\"2026-11-29T08:33:46.892Z\",\"status\":\"Claim pending\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T08:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T10:59:55.207Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f90\",\"title\":\"Wireless earbuds case\",\"type\":\"Lost\",\"category\":\"Electronics\",\"description\":\"White charging case; earbuds may be inside. Initials A.R. on the cover.\",\"location\":\"Cafeteria\",\"date\":\"2026-11-29T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T06:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f94\",\"title\":\"Grey hoodie\",\"type\":\"Lost\",\"category\":\"Clothing\",\"description\":\"Medium grey hoodie with a small white logo on the front.\",\"location\":\"Main Auditorium\",\"date\":\"2026-11-29T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T02:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f8f\",\"title\":\"Student ID card\",\"type\":\"Found\",\"category\":\"ID & Cards\",\"description\":\"Sai University student ID card found near the entrance.\",\"location\":\"Academic Block A\",\"date\":\"2026-11-28T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T07:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.901Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f92\",\"title\":\"Calculus textbook\",\"type\":\"Lost\",\"category\":\"Books\",\"description\":\"Thomas Calculus, 14th edition with handwritten notes.\",\"location\":\"Lecture Hall 2\",\"date\":\"2026-11-28T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T04:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f96\",\"title\":\"Silver USB drive\",\"type\":\"Lost\",\"category\":\"Electronics\",\"description\":\"Small 32GB silver USB drive with a red cap.\",\"location\":\"Computer Lab 1\",\"date\":\"2026-11-28T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T00:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f91\",\"title\":\"Black laptop sleeve\",\"type\":\"Found\",\"category\":\"Accessories\",\"description\":\"Black 14-inch sleeve left beside a study table.\",\"location\":\"Learning Commons\",\"date\":\"2026-11-27T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T05:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f97\",\"title\":\"Prescription glasses\",\"type\":\"Found\",\"category\":\"Accessories\",\"description\":\"Black rectangular frame in a hard navy case.\",\"location\":\"Library, second floor\",\"date\":\"2026-11-27T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-29T23:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.903Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f93\",\"title\":\"Set of keys\",\"type\":\"Found\",\"category\":\"Keys\",\"description\":\"Three keys on a green fabric keychain.\",\"location\":\"Sports Complex\",\"date\":\"2026-11-26T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T03:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d34ea1ef3e70cbba80f95\",\"title\":\"Canvas tote bag\",\"type\":\"Found\",\"category\":\"Bags\",\"description\":\"Cream canvas tote with a blue pattern and a notebook inside.\",\"location\":\"Cafeteria, patio\",\"date\":\"2026-11-25T08:33:46.892Z\",\"status\":\"Open\",\"owner\":{\"_id\":\"6b0d34ea1ef3e70cbba80f8b\",\"name\":\"Campus Student\"},\"createdAt\":\"2026-11-30T01:33:46.892Z\",\"__v\":0,\"updatedAt\":\"2026-11-30T08:33:46.902Z\"},{\"_id\":\"6b0d572a7b4d4ce82d59ab5b\",\"title\":\"Postman test notebook\",\"type\":\"Found\",\"category\":\"Books\",\"description\":\"Blue notebook created by the Postman API test collection.\",\"location\":\"Library\",\"date\":\"2026-11-20T00:00:00.000Z\",\"status\":\"Closed\",\"owner\":{\"_id\":\"6b0d57297b4d4ce82d59ab58\",\"name\":\"Postman Student\"},\"createdAt\":\"2026-11-30T10:59:54.746Z\",\"updatedAt\":\"2026-11-30T10:59:55.098Z\",\"__v\":0}]}"
+        }
+      ]
+    },
+    {
+      "name": "03 Reject invalid registration",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid registration is rejected', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"A\",\"email\":\"bad\",\"password\":\"123\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/auth/register with a too-short name, an invalid email and a short password. Expects 400."
+      },
+      "response": []
+    },
+    {
+      "name": "04 Register test account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Registration succeeds or account already exists', () => pm.expect([201,409]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Postman Student\",\"email\":\"postman.student@example.edu\",\"password\":\"Postman-Student-2026!\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/auth/register with a test student name, email and password. Expects 201, or 409 if the account already exists."
+      },
+      "response": []
+    },
+    {
+      "name": "05 Login test account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login succeeds', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"postman.student@example.edu\",\"password\":\"Postman-Student-2026!\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/auth/login with the test account email and password. Expects 200."
+      },
+      "response": []
+    },
+    {
+      "name": "06 Create listing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Listing created', () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('listingId', pm.response.json().item._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Postman test notebook\",\"type\":\"Found\",\"category\":\"Books\",\"description\":\"Blue notebook created by the Postman API test collection.\",\"location\":\"Library\",\"date\":\"2026-11-20\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/items with a Found item titled \"Postman test notebook\" in the Books category. Expects 201 and stores the new item ID as listingId."
+      },
+      "response": []
+    },
+    {
+      "name": "07 Retrieve item by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Item retrieval succeeds', () => pm.response.to.have.status(200));",
+              "pm.test('Item has title', () => pm.expect(pm.response.json().item.title).to.be.a('string'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{listingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items",
+            "{{listingId}}"
+          ]
+        },
+        "description": "GET {{baseUrl}}/api/items/{{listingId}}. Expects 200 and an item with a string title."
+      },
+      "response": []
+    },
+    {
+      "name": "08 Reject invalid listing input",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid listing rejected', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"x\",\"type\":\"Unknown\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/items with a one-character title and an unknown type. Expects 400."
+      },
+      "response": []
+    },
+    {
+      "name": "09 Update own listing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Listing update succeeds', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Closed\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{listingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items",
+            "{{listingId}}"
+          ]
+        },
+        "description": "PATCH {{baseUrl}}/api/items/{{listingId}} with status set to Closed. Expects 200."
+      },
+      "response": []
+    },
+    {
+      "name": "11 Submit claim",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Claim created or listing is not claimable', () => pm.expect([201,400,409]).to.include(pm.response.code));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('claimId', pm.response.json().claim._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"message\":\"I can identify a unique scratch on the left side.\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}/claims",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items",
+            "{{itemId}}",
+            "claims"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/items/{{itemId}}/claims with a claim message. Expects 201, 400 or 409, and stores the claim ID as claimId on 201."
+      },
+      "response": []
+    },
+    {
+      "name": "12 Unauthorized claim access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unauthenticated request is rejected', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "campus.sid=invalid-session-id"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"message\":\"I can identify a unique detail.\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}/claims",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "items",
+            "{{itemId}}",
+            "claims"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/items/{{itemId}}/claims with an invalid session cookie. Expects 401."
+      },
+      "response": []
+    },
+    {
+      "name": "13 Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Logout succeeds', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ]
+        },
+        "description": "POST {{baseUrl}}/api/auth/logout. Expects 200."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "listingId",
+      "value": ""
+    },
+    {
+      "key": "claimId",
+      "value": ""
+    }
+  ]
+}

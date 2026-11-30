@@ -1,0 +1,7 @@
+$kind: collection
+description: API checks for the individual project. Set baseUrl (default http://localhost:3000). Requests use a cookie jar for session authentication.
+variables:
+  baseUrl: http://localhost:3000
+  itemId: ""
+  listingId: ""
+  claimId: ""

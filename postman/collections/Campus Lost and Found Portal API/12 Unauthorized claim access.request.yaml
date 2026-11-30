@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items/{{itemId}}/claims"
+method: POST
+headers:
+  Content-Type: application/json
+  Cookie: campus.sid=invalid-session-id
+body:
+  type: text
+  content: '{"message":"I can identify a unique detail."}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Unauthenticated request is rejected', () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 11000

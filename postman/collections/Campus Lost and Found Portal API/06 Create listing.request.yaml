@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/items"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"title":"Postman test notebook","type":"Found","category":"Books","description":"Blue notebook created by the Postman API test collection.","location":"Library","date":"2026-11-20"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Listing created', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('listingId', pm.response.json().item._id);
+    language: text/javascript
+order: 6000

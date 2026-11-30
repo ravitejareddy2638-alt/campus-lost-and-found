@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name":"Postman Student","email":"postman.student@example.edu","password":"Postman-Student-2026!"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Registration succeeds or account already exists', () => pm.expect([201,409]).to.include(pm.response.code));
+    language: text/javascript
+order: 4000
