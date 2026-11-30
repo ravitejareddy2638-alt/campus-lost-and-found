@@ -103,3 +103,6 @@ http://localhost:3000
 | GET | `/api/dashboard` | Retrieve user dashboard |
 | GET | `/api/admin/stats` | Admin statistics |
 | GET | `/api/admin/items` | Admin
+## Screenshots
+
+![Foundry Homepage](screenshots/homepage.png.png)
