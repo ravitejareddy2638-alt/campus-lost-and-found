@@ -1,66 +1,105 @@
-# Foundry — Campus Lost & Found Portal
+# Foundry — Campus Lost and Found Portal
 
-Full-stack individual project built with HTML, CSS, JavaScript, Node.js, Express, and MongoDB. Students can report and search lost/found belongings, submit claims, and track their listings. Listing owners can approve or reject claims. An admin role and dashboard provide basic oversight and statistics.
+A full-stack web application that helps students report, browse, and claim lost and found items within a campus.
+
+## About the Project
+
+Foundry provides a centralized platform for students to report lost belongings and items they have found on campus. Users can browse listings, submit claims, and manage their own listings through a dashboard.
 
 ## Features
 
-- Responsive browse page with keyword, category, type, and campus-location filters; date sorting.
-- Account registration, login, logout, password hashing, session authentication, role checks, and rate limiting.
-- Listing create, read, update, and delete API with owner authorization.
-- Claims with duplicate prevention, owner review, and returned-item status updates.
-- Dashboard for personal listings, sent claims, and received claims; admin statistics and listing overview.
-- Additional feature: similar-item warning at listing time based on name, category, location, and open status.
-- Ten sample listings, loaded by the seed script.
-- Postman collection with positive, validation, CRUD, claim, and unauthorized-access cases.
+- Browse lost and found listings
+- Search and filter items by keyword, category, type and campus location
+- User registration, login and logout
+- Secure password hashing and session-based authentication
+- Create, update and delete item listings
+- Submit and manage item claims
+- Personal dashboard for listings and claims
+- Admin dashboard and management features
+- Similar-item warnings
+- Responsive web interface
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML | Page structure |
+| CSS | Styling and responsive layout |
+| JavaScript | Frontend functionality |
+| Node.js | Server-side runtime |
+| Express.js | Backend framework and REST API |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| bcryptjs | Password hashing |
+| express-session | Session authentication |
+| Postman | API testing |
 
 ## Requirements
 
-- Node.js 20 or newer
-- MongoDB local instance or MongoDB Atlas connection string
+- Node.js 20+
+- MongoDB (local or MongoDB Atlas)
+- npm
 
-## Run locally
+## Installation and Setup
 
-1. Copy `.env.example` to `.env`; set `MONGODB_URI` and a long random `SESSION_SECRET`.
-2. Set a strong `ADMIN_PASSWORD` and your preferred `ADMIN_EMAIL` before starting. The server creates the admin account on first startup if it does not exist.
-3. Install dependencies: `npm install`.
-4. Add sample records: `npm run seed`.
-5. Start the server: `npm start` and open `http://localhost:3000`.
+### 1. Clone the repository
 
-The demo seed account is `student@campus.edu` / `StudentDemo-123!`. Change/remove this account before public deployment. Do not commit `.env` or real credentials.
+```bash
+git clone https://github.com/ravitejareddy2638-alt/campus-lost-and-found.git
+cd campus-lost-and-found
+```
 
-## API overview
+### 2. Install dependencies
 
-| Method | Route | Access | Purpose |
-|---|---|---|---|
-| GET | `/api/health` | Public | API and database health |
-| GET | `/api/stats` | Public | Total and returned item counts |
-| POST | `/api/auth/register` | Public | Create an account |
-| POST | `/api/auth/login` | Public | Start a session |
-| POST | `/api/auth/logout` | Public | End a session |
-| GET | `/api/items` | Public | Search and filter listings |
-| GET | `/api/items/:id` | Public | Retrieve one listing |
-| POST | `/api/items` | Signed in | Create a listing |
-| PATCH/DELETE | `/api/items/:id` | Owner or admin | Update/remove listing |
-| POST | `/api/items/:id/claims` | Signed in | Submit a claim |
-| GET | `/api/claims/mine` | Signed in | View submitted claims |
-| GET | `/api/claims/received` | Signed in | View claims on own listings |
-| PATCH | `/api/claims/:id` | Listing owner or admin | Approve/reject claim |
-| GET | `/api/dashboard` | Signed in | Dashboard data |
-| GET | `/api/admin/stats` | Admin | Aggregate counts |
-| GET | `/api/admin/items`, `/api/admin/claims` | Admin | Administrative records |
+```bash
+npm install
+```
 
-## Postman
+### 3. Configure environment variables
 
-Import `postman/Campus-Lost-and-Found.postman_collection.json`. Set `baseUrl` to the local or deployed server URL. Run the requests in order; Postman keeps the session cookie and collection variables. Capture the Collection Runner results and representative request/response screenshots for the submission evidence. The collection is prepared, but evidence must be captured from a run against your configured database/deployment.
+Create a `.env` file in the project root using `.env.example` as a reference.
 
-## Deployment
+Configure the required variables:
 
-Deploy the Node service to an instructor-approved host and configure `MONGODB_URI`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `NODE_ENV=production`. Use an HTTPS MongoDB connection and HTTPS site URL. Verify `/api/health`, registration, report creation, claim review, and logout after deployment.
+- `MONGODB_URI`
+- `SESSION_SECRET`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
 
-## Submission details to complete
+### 4. Seed the database
 
-- GitHub repository: add the URL after creating/pushing the individual repository.
-- Deployed URL: add after deployment.
-- Author name, registration number, and faculty details: add to report.
-- Report styling/order: transfer the report content to the official Sai University report template supplied by the course.
-- AI-use disclosure: describe the actual assistance used and review/update the declaration to match university policy.
+```bash
+npm run seed
+```
+
+### 5. Start the application
+
+```bash
+npm start
+```
+
+Open the application in your browser:
+
+http://localhost:3000
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check server and database status |
+| GET | `/api/stats` | Retrieve portal statistics |
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/logout` | Logout |
+| GET | `/api/items` | Browse listings |
+| GET | `/api/items/:id` | Retrieve a listing |
+| POST | `/api/items` | Create a listing |
+| PATCH | `/api/items/:id` | Update a listing |
+| DELETE | `/api/items/:id` | Delete a listing |
+| POST | `/api/items/:id/claims` | Submit a claim |
+| GET | `/api/claims/mine` | View submitted claims |
+| GET | `/api/claims/received` | View received claims |
+| PATCH | `/api/claims/:id` | Update claim status |
+| GET | `/api/dashboard` | Retrieve user dashboard |
+| GET | `/api/admin/stats` | Admin statistics |
+| GET | `/api/admin/items` | Admin
